@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: User Management API
+  version: 1.0.0
+  description: |
+    Versioned HTTP API for user management. Authentication lives under
+    `/api/v1/auth` and user resources live under `/api/v1/users`.
+    Protected operations expect a JWT bearer token.
+servers:
+  - url: /
+tags:
+  - name: Auth
+    description: Authentication routes under /api/v1/auth.
+  - name: Users
+    description: User routes under /api/v1/users.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+paths: {}
